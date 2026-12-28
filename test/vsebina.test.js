@@ -28,3 +28,8 @@ test('vsa matematika se izriše, vsi sklici obstajajo', () => {
   }
   for (const b of bloki) V.blokHtml(b, tex);
 });
+test('vse datoteke strani obstajajo in imajo isto oznako različice', () => {
+  const m = [...fs.readFileSync(path.join(__dirname, '../index.html'), 'utf8').matchAll(/(?:src|href)="((?:js|vsebina|lib)\/[^"]*|style\.css[^"]*)"/g)].map(x => x[1].split('?v='));
+  eq.ok(m.length > 20); eq.equal(new Set(m.map(x => x[1])).size, 1); eq.ok(m[0][1]);
+  for (const [f] of m) eq.ok(fs.existsSync(path.join(__dirname, '..', f)), f);
+});

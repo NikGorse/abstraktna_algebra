@@ -8,6 +8,8 @@ Interaktivna učna stran v slovenščini: https://nikgorse.github.io/abstraktna_
 
 Koraka gradnje ni. Odpri `index.html` v brskalniku.
 
+Ob vsaki spremembi v `index.html` povečaj število v vseh `?v=…`, da brskalniki ne uporabijo stare shranjene različice datotek.
+
 ## Zgradba
 
 - `vsebina/predavanja/`, `vsebina/vaje/`: besedilo; `vsebina/bralnik.js` ga pretvori v HTML
