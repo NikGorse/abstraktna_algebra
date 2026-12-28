@@ -77,6 +77,16 @@ document.addEventListener('change', e => {
     document.querySelectorAll(`[data-stevec="${n}"]`).forEach(x => (x.textContent = `${resenih(n)} od ${V[n].naloge.length} rešenih`));
   }
 });
+// svetli in temni način: dokler uporabnik ne izbere, velja nastavitev naprave
+const sistem = matchMedia('(prefers-color-scheme: dark)'), koren = document.documentElement;
+const temno = () => (koren.dataset.theme ? koren.dataset.theme === 'dark' : sistem.matches);
+const gumbTeme = () => { $('tema').lastElementChild.textContent = temno() ? 'Svetli način' : 'Temni način'; $('tema').dataset.temno = temno(); };
+$('tema').onclick = () => {
+  koren.dataset.theme = temno() ? 'light' : 'dark';
+  try { localStorage.setItem('abstraktna-algebra-tema', koren.dataset.theme); } catch {}
+  gumbTeme();
+};
+sistem.addEventListener('change', gumbTeme); gumbTeme();
 addEventListener('hashchange', pokazi);
 $('preskoci').onclick = () => $('stran-' + document.body.dataset.stran).querySelector('h1').focus();
 start.kvadrat(); start.dokazi(); start.vaje();
