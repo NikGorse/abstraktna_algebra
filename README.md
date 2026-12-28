@@ -1,6 +1,6 @@
 # Abstraktna algebra
 
-Interaktivna učna stran v slovenščini.
+Interaktivna učna stran v slovenščini: https://nikgorse.github.io/abstraktna_algebra/
 
 - **Predavanja**: 10 poglavij z definicijami, izreki, dokazi in razlagami po domače. Oštevilčenje sledi skripti.
 - **Vaje**: 10 listov z namigi in rešitvami po korakih. Rešitve se sklicujejo na oštevilčene izreke iz predavanj.
