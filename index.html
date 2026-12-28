@@ -1,20 +1,28 @@
 <!DOCTYPE html>
 <html lang="sl"><head><meta charset="utf-8">
 <title>Abstraktna algebra</title>
-<meta name="claude:search" content="Interaktivna učna stran v slovenščini za abstraktno algebro: grupe, podgrupe in odseki, permutacije, homomorfizmi, kolobarji in končna polja. Uporabnik vrti kvadrat, barva Cayleyjeve tabele, preverja aksiome, sestavlja dokaze in rešuje naključne vaje z namigi. Rdeča naslovna površina s kvadratom, barvne tabele.">
+<meta name="claude:search" content="Interaktivno učno gradivo v slovenščini za predmet abstraktna algebra. Deset predavanj (grupe, direktni produkt, delovanja, Sylow, kolobarji, cela števila, polinomi, končna polja, razširitve polj) z izreki, dokazi in razlagami po domače ter deset listov vaj z namigi in celotnimi rešitvami. Orodja za Evklidov algoritem, kongruence, ogrlice, Sylowov račun in polinome. Rdeča naslovnica s kvadratom D4.">
+<meta name="description" content="Predavanja in rešene vaje iz abstraktne algebre z interaktivnimi orodji.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Gabarito:wght@600;700&family=STIX+Two+Text:ital@0;1&display=swap">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,400;0,600;0,700;1,400&family=Gabarito:wght@600;700&family=STIX+Two+Text:ital@0;1&display=swap">
+<link rel="stylesheet" href="lib/katex/katex.min.css">
 <link rel="stylesheet" href="style.css">
 </head><body>
-<header class="hero">
+<button type="button" class="preskoci" id="preskoci">Preskoči na vsebino</button>
+<header class="vrh"><a class="znak" href="#domov">Abstraktna algebra</a><nav aria-label="Glavni meni"><a id="n-p" href="#p1">Predavanja</a><a id="n-v" href="#v1">Vaje</a><a id="n-u" href="#utrjevanje">Utrjevanje</a></nav></header>
+<main id="vsebina">
+<noscript><p class="wrap">Za prikaz predavanj in vaj vklopi JavaScript.</p></noscript>
+<div class="stran" id="stran-domov">
+<div class="hero">
   <div class="wrap two">
     <div>
-      <h1>Abstraktna algebra</h1>
-      <p>Kvadrat lahko na osem načinov premakneš tako, da se spet pokrije sam s sabo. Teh osem premikov sestavlja grupo D<sub>4</sub>. Preizkusi jo.</p>
+      <h1 tabindex="-1">Abstraktna algebra</h1>
+      <p>Kvadrat lahko na osem načinov premakneš tako, da se spet pokrije sam s sabo. Teh osem premikov sestavlja grupo D<sub>4</sub>. Tako se začne ta predmet.</p>
       <div class="row">
-        <button id="sq-r">Zavrti za 90° <i>r</i></button>
-        <button id="sq-s">Prezrcali <i>s</i></button>
-        <button id="sq-0" class="ghost">Začni znova</button>
+        <button type="button" id="sq-r">Zavrti za 90° <i>r</i></button>
+        <button type="button" id="sq-s">Prezrcali <i>z</i></button>
+        <button type="button" id="sq-0" class="ghost">Začni znova</button>
       </div>
       <p id="sq-word" class="big" aria-live="polite"></p>
       <p id="sq-info"></p>
@@ -24,108 +32,17 @@
       <div class="goal"><div id="sq-goal" class="sq"><b>A</b><b>B</b><b>D</b><b>C</b></div><p id="sq-task" aria-live="polite"></p></div>
     </div>
   </div>
-</header>
-<nav class="scroll" aria-label="Poglavja">
-  <a href="#aksiomi">Aksiomi</a><a href="#odseki">Podgrupe in odseki</a><a href="#permutacije">Permutacije</a><a href="#homomorfizmi">Homomorfizmi</a><a href="#kolobarji">Kolobarji</a><a href="#polja">Končna polja</a><a href="#dokazi">Dokazi</a><a href="#vaje">Vaje</a>
-</nav>
-<main>
-<section id="aksiomi"><div class="wrap two">
-  <div>
-    <h2>Kdaj je množica z operacijo grupa?</h2>
-    <p>Množica <i>G</i> z operacijo je <b>grupa</b>, če velja:</p>
-    <ul>
-      <li><b>Zaprtost:</b> <i>ab</i> ∈ <i>G</i> za vsaka <i>a</i>, <i>b</i> ∈ <i>G</i>.</li>
-      <li><b>Asociativnost:</b> (<i>ab</i>)<i>c</i> = <i>a</i>(<i>bc</i>).</li>
-      <li><b>Enota:</b> obstaja <i>e</i>, da je <i>ea</i> = <i>ae</i> = <i>a</i>.</li>
-      <li><b>Inverz:</b> vsak <i>a</i> ima <i>a</i>⁻¹, da je <i>aa</i>⁻¹ = <i>a</i>⁻¹<i>a</i> = <i>e</i>.</li>
-    </ul>
-    <p>Če velja še <i>ab</i> = <i>ba</i>, je grupa <b>Abelova</b>. To se v tabeli vidi kot simetrija čez diagonalo.</p>
-  </div>
-  <div class="tool">
-    <label for="ax-sel">Množica in operacija</label>
-    <select id="ax-sel"></select>
-    <div class="scroll" id="ax-table"></div>
-    <div id="ax-out" aria-live="polite"></div>
-  </div>
-</div></section>
-<section id="odseki" class="tint"><div class="wrap">
-  <h2>Podgrupa razreže grupo na enake kose</h2>
-  <div class="two wide">
-    <div>
-      <p>Izberi generatorje. Nastane podgrupa <i>H</i>, tabela pa se preuredi po njenih levih <b>odsekih</b> <i>aH</i>. Vsak odsek ima svojo barvo.</p>
-      <p>Če barve v tabeli sestavijo enobarvne bloke, je <i>H</i> <b>edinka</b>: takrat lahko računamo kar z odseki in dobimo <b>kvocientno grupo</b> <i>G</i>/<i>H</i>.</p>
-      <label for="co-sel">Grupa</label>
-      <select id="co-sel"></select>
-      <p class="lab" id="co-lab">Generatorji podgrupe</p>
-      <div id="co-gens" class="chips" role="group" aria-labelledby="co-lab"></div>
-      <div id="co-out" aria-live="polite"></div>
-    </div>
-    <div class="scroll" id="co-table"></div>
-  </div>
-</div></section>
-<section id="permutacije"><div class="wrap">
-  <h2>Permutacije se množijo z desne proti levi</h2>
-  <div class="two wide">
-    <div>
-      <p>V produktu σ∘τ najprej deluje τ in nato σ. Permutacije množice {1, …, 6} zapiši s cikli. Prostor ali vejica med števili nista obvezna.</p>
-      <label for="pe-s">σ</label><input id="pe-s" autocomplete="off" spellcheck="false">
-      <label for="pe-t">τ</label><input id="pe-t" autocomplete="off" spellcheck="false">
-      <p id="pe-err" class="bad" role="alert"></p>
-      <div class="row"><button id="pe-swap">Zamenjaj σ in τ</button><button id="pe-rand" class="ghost">Naključni</button></div>
-      <p>Vsaka permutacija je produkt disjunktnih ciklov. Njen <b>red</b> je najmanjši skupni večkratnik dolžin ciklov, <b>parnost</b> pa pove, ali jo sestavlja sodo ali liho mnogo transpozicij.</p>
-    </div>
-    <div><svg id="pe-svg" role="img" aria-label="Puščični prikaz produkta permutacij"></svg><div id="pe-out"></div></div>
-  </div>
-</div></section>
-<section id="homomorfizmi" class="tint"><div class="wrap">
-  <h2>Homomorfizem zlepi odseke jedra v posamezne točke</h2>
-  <div class="two wide">
-    <div>
-      <p>Preslikava <i>f</i> je <b>homomorfizem</b>, če je <i>f</i>(<i>ab</i>) = <i>f</i>(<i>a</i>)<i>f</i>(<i>b</i>). Vsi homomorfizmi ℤ<sub><i>n</i></sub> → ℤ<sub><i>m</i></sub> so oblike <i>f</i>(<i>x</i>) = <i>kx</i>, a vsak <i>k</i> ni dober.</p>
-      <label for="ho-n">n = <output id="ho-no"></output></label><input type="range" id="ho-n" min="2" max="12">
-      <label for="ho-m">m = <output id="ho-mo"></output></label><input type="range" id="ho-m" min="2" max="12">
-      <label for="ho-k">k = <output id="ho-ko"></output></label><input type="range" id="ho-k" min="0" max="11">
-      <div id="ho-out" aria-live="polite"></div>
-    </div>
-    <svg id="ho-svg" role="img" aria-label="Preslikava elementov Zn v Zm"></svg>
-  </div>
-</div></section>
-<section id="kolobarji"><div class="wrap">
-  <h2>V kolobarju ℤ<sub><i>n</i></sub> je vsak neničelni element obrnljiv ali delitelj niča</h2>
-  <div class="two wide">
-    <div>
-      <p><b>Kolobar</b> ima seštevanje, v katerem je Abelova grupa, in asociativno množenje, ki ga s seštevanjem povezuje distributivnost. Element <i>a</i> je <b>obrnljiv</b>, če je <i>ab</i> = 1 za neki <i>b</i>. Neničelni <i>a</i> je <b>delitelj niča</b>, če je <i>ab</i> = 0 za neki <i>b</i> ≠ 0.</p>
-      <p>Komutativen kolobar z 1 ≠ 0, v katerem je obrnljiv vsak neničelni element, je <b>polje</b>.</p>
-      <label for="ri-n">n = <output id="ri-no"></output></label><input type="range" id="ri-n" min="2" max="36">
-      <div id="ri-out" aria-live="polite"></div>
-    </div>
-    <div><div id="ri-tiles" class="tiles" role="group" aria-label="Elementi kolobarja"></div><div id="ri-el" class="note" aria-live="polite"></div></div>
-  </div>
-</div></section>
-<section id="polja" class="tint"><div class="wrap">
-  <h2>Nerazcepen polinom naredi novo polje</h2>
-  <div class="two wide">
-    <div>
-      <p>Polja s štirimi elementi ne dobimo iz ℤ<sub>4</sub>, saj je tam 2 · 2 = 0. Dobimo ga kot <b>kvocientni kolobar</b> ℤ<sub>2</sub>[<i>x</i>]/(<i>f</i>): računamo s polinomi, <i>f</i> pa štejemo za 0.</p>
-      <p>Ta kolobar je polje natanko tedaj, ko je <i>f</i> nerazcepen. Pri stopnji 2 ali 3 to pomeni, da nima ničle v ℤ<sub><i>p</i></sub>.</p>
-      <div class="row"><div><label for="fi-p">p in stopnja</label><select id="fi-p"></select></div><div class="grow"><label for="fi-f">Polinom <i>f</i></label><select id="fi-f"></select></div></div>
-      <div class="row"><div class="grow"><label for="fi-a">a</label><select id="fi-a"></select></div><div class="grow"><label for="fi-b">b</label><select id="fi-b"></select></div></div>
-    </div>
-    <div><div id="fi-out" class="note" aria-live="polite"></div><div id="fi-tiles" class="tiles poly"></div><p class="small" id="fi-cap"></p></div>
-  </div>
-</div></section>
-<section id="dokazi"><div class="wrap">
-  <h2>Sestavi dokaz</h2>
-  <p>Koraki so premešani. S puščicama jih postavi v logični vrstni red.</p>
-  <div class="chips" id="do-tabs" role="group" aria-label="Izreki"></div>
-  <p id="do-claim" class="big"></p>
-  <ol id="do-list"></ol>
-  <div class="row"><button id="do-check">Preveri dokaz</button><button id="do-mix" class="ghost">Premešaj</button></div>
-  <p id="do-out" aria-live="polite"></p>
-</div></section>
-<section id="vaje" class="red"><div class="wrap">
-  <h2>Vaje</h2>
-  <div class="chips" id="va-tabs" role="group" aria-label="Teme vaj"></div>
+</div>
+<div class="wrap two seznama">
+  <section aria-labelledby="h-p"><h2 id="h-p">Predavanja</h2><p>Izreki in oštevilčenje sledijo skripti. Ob težjih mestih je razlaga po domače s primerom.</p><div id="d-p"></div></section>
+  <section aria-labelledby="h-v"><h2 id="h-v">Vaje</h2><p>Vse naloge z listov, z namigom in rešitvijo po korakih. Vsak sklic na izrek lahko odpreš.</p><div id="d-v"></div></section>
+</div>
+</div>
+<div class="stran" id="stran-utrjevanje" hidden>
+<div class="wrap uvod-u"><h1 tabindex="-1">Utrjevanje</h1><p>Naključne računske naloge za hitro vajo, nato še sestavljanje dokazov.</p></div>
+<section class="red"><div class="wrap">
+  <h2>Naključne naloge</h2>
+  <div class="chips" id="va-tabs" role="group" aria-label="Teme nalog"></div>
   <div class="card">
     <p class="small" id="va-meta"></p>
     <p id="va-q" class="big"></p>
@@ -136,8 +53,43 @@
   <div id="va-stats"></div>
   <p class="small">Napredek se shrani samo v tem brskalniku. <button id="va-reset" class="link">Izbriši napredek</button></p>
 </div></section>
+<section class="dokazi"><div class="wrap">
+  <h2 id="u-dokazi">Sestavi dokaz</h2>
+  <p>Koraki so premešani. S puščicama jih postavi v logični vrstni red.</p>
+  <div class="chips" id="do-tabs" role="group" aria-label="Izreki"></div>
+  <p id="do-claim" class="big"></p>
+  <ol id="do-list"></ol>
+  <div class="row"><button id="do-check">Preveri dokaz</button><button id="do-mix" class="ghost">Premešaj</button></div>
+  <p id="do-out" aria-live="polite"></p>
+</div></section>
+</div>
 </main>
+<footer class="noga"><div class="wrap"><p>Vsebina sledi skripti Primoža Šparla <cite>Abstraktna algebra</cite> (Ljubljana, 2023) in listom vaj Pedagoške fakultete Univerze v Ljubljani za leto 2026/2027. Besedilo je povzeto z drugimi besedami, rešitve pa so nastale za to stran. To ni uradno gradivo predmeta.</p><p>Napredek se shrani samo v tem brskalniku.</p></div></footer>
+<dialog id="okno" aria-labelledby="okno-ime"><div class="okno"><div class="okno-vrh"><h2 id="okno-ime"></h2><button type="button" class="ghost" id="okno-zapri">Zapri</button></div><div id="okno-telo" class="besedilo"></div><p><a id="okno-pot" href="#p1">Odpri v predavanjih</a></p></div></dialog>
+<script src="lib/katex/katex.min.js"></script>
 <script src="js/algebra.js"></script>
 <script src="js/vaje.js"></script>
+<script src="vsebina/bralnik.js"></script>
+<script src="vsebina/predavanja/01.js"></script>
+<script src="vsebina/predavanja/02.js"></script>
+<script src="vsebina/predavanja/03.js"></script>
+<script src="vsebina/predavanja/04.js"></script>
+<script src="vsebina/predavanja/05.js"></script>
+<script src="vsebina/predavanja/06.js"></script>
+<script src="vsebina/predavanja/07.js"></script>
+<script src="vsebina/predavanja/08.js"></script>
+<script src="vsebina/predavanja/09.js"></script>
+<script src="vsebina/predavanja/10.js"></script>
+<script src="vsebina/vaje/01.js"></script>
+<script src="vsebina/vaje/02.js"></script>
+<script src="vsebina/vaje/03.js"></script>
+<script src="vsebina/vaje/04.js"></script>
+<script src="vsebina/vaje/05.js"></script>
+<script src="vsebina/vaje/06.js"></script>
+<script src="vsebina/vaje/07.js"></script>
+<script src="vsebina/vaje/08.js"></script>
+<script src="vsebina/vaje/09.js"></script>
+<script src="vsebina/vaje/10.js"></script>
+<script src="js/orodja.js"></script>
 <script src="js/app.js"></script>
 </body></html>

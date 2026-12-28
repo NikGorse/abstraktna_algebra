@@ -17,7 +17,7 @@ const Vaje = (() => {
   const types = [
     { topic: 'Grupe', level: 1, make(R) {
       const n = pick(R, COMP), a = int(R, 2, n - 1), d = A.gcd(a, n);
-      return { q: `Kolikšen je red elementa ${a} v grupi (${Z(n)}, +)?`, a: n / d, hint: `Red elementa a v ${Z(n)} je n / gcd(a, n).`, sol: `gcd(${a}, ${n}) = ${d}, zato je red ${n} / ${d} = ${n / d}.` };
+      return { q: `Kolikšen je red elementa ${a} v grupi (${Z(n)}, +)?`, a: n / d, hint: `Red elementa a v ${Z(n)} je n / D(a, n).`, sol: `D(${a}, ${n}) = ${d}, zato je red ${n} / ${d} = ${n / d}.` };
     } },
     { topic: 'Grupe', level: 1, make(R) {
       const n = pick(R, COMP);
@@ -29,11 +29,11 @@ const Vaje = (() => {
     } },
     { topic: 'Grupe', level: 2, make(R) {
       const n = pick(R, [4, 6, 8, 9, 10, 12]), m = pick(R, [4, 6, 8, 9, 10, 12]), a = int(R, 1, n - 1), b = int(R, 1, m - 1), x = n / A.gcd(a, n), y = m / A.gcd(b, m);
-      return { q: `Kolikšen je red elementa (${a}, ${b}) v grupi ${Z(n)} × ${Z(m)}?`, a: A.lcm(x, y), hint: 'Red para je najmanjši skupni večkratnik redov obeh komponent.', sol: `Red ${a} v ${Z(n)} je ${x}, red ${b} v ${Z(m)} je ${y}. lcm(${x}, ${y}) = ${A.lcm(x, y)}.` };
+      return { q: `Kolikšen je red elementa (${a}, ${b}) v grupi ${Z(n)} × ${Z(m)}?`, a: A.lcm(x, y), hint: 'Po izreku 2.4 je red para najmanjši skupni večkratnik redov obeh komponent.', sol: `Red ${a} v ${Z(n)} je ${x}, red ${b} v ${Z(m)} je ${y}. v(${x}, ${y}) = ${A.lcm(x, y)}.` };
     } },
     { topic: 'Grupe', level: 2, make(R) {
       const h = int(R, 3, 9), i = int(R, 2, 8);
-      return { q: `Grupa <i>G</i> ima ${h * i} elementov, podgrupa <i>H</i> pa ${h}. Koliko levih odsekov ima <i>H</i> v <i>G</i>?`, a: i, hint: 'Vsi odseki so enako veliki in razdelijo grupo.', sol: `Po Lagrangeevem izreku je indeks ${h * i} / ${h} = ${i}.` };
+      return { q: `Grupa <i>G</i> ima ${h * i} elementov, podgrupa <i>H</i> pa ${h}. Koliko levih odsekov ima <i>H</i> v <i>G</i>?`, a: i, hint: 'Vsi odseki so enako veliki in razdelijo grupo.', sol: `Po Lagrangevem izreku je indeks ${h * i} / ${h} = ${i}.` };
     } },
     { topic: 'Permutacije', level: 1, make(R) {
       const p = perm(R, 7), ls = A.cycles(p).map(c => c.length);
@@ -49,11 +49,11 @@ const Vaje = (() => {
     } },
     { topic: 'Homomorfizmi', level: 2, make(R) {
       const n = pick(R, COMP), m = pick(R, COMP), d = A.gcd(n, m);
-      return { q: `Koliko je homomorfizmov grup ${Z(n)} → ${Z(m)}?`, a: d, hint: `Homomorfizem določa slika k elementa 1. Veljati mora ${n}k ≡ 0 (mod ${m}).`, sol: `Enačba ${n}k ≡ 0 (mod ${m}) ima gcd(${n}, ${m}) = ${d} ${d === 1 ? 'rešitev' : 'različnih rešitev'} v ${Z(m)}.` };
+      return { q: `Koliko je homomorfizmov grup ${Z(n)} → ${Z(m)}?`, a: d, hint: `Homomorfizem določa slika k elementa 1. Veljati mora ${n}k ≡ 0 (mod ${m}).`, sol: `Enačba ${n}k ≡ 0 (mod ${m}) ima D(${n}, ${m}) = ${d} ${d === 1 ? 'rešitev' : 'različnih rešitev'} v ${Z(m)}.` };
     } },
     { topic: 'Homomorfizmi', level: 2, make(R) {
       const m = pick(R, [4, 6, 8, 9, 10, 12]), n = m * int(R, 1, 3), k = int(R, 1, m - 1), h = A.hom(n, m, k);
-      return { q: `Koliko elementov ima jedro homomorfizma <i>f</i>: ${Z(n)} → ${Z(m)}, <i>f</i>(x) = ${k === 1 ? '' : k}x?`, a: h.ker.length, hint: 'Najprej določi velikost slike, nato uporabi |jedro| · |slika| = n.', sol: `Slika ima ${m} / gcd(${k}, ${m}) = ${h.im.length} elementov, zato je velikost jedra ${n} / ${h.im.length} = ${h.ker.length}.` };
+      return { q: `Koliko elementov ima jedro homomorfizma <i>f</i>: ${Z(n)} → ${Z(m)}, <i>f</i>(x) = ${k === 1 ? '' : k}x?`, a: h.ker.length, hint: 'Najprej določi velikost slike, nato uporabi |jedro| · |slika| = n.', sol: `Slika ima ${m} / D(${k}, ${m}) = ${h.im.length} elementov, zato je velikost jedra ${n} / ${h.im.length} = ${h.ker.length}.` };
     } },
     { topic: 'Kolobarji', level: 1, make(R) {
       const n = int(R, 7, 26), a = pick(R, A.range(n).filter(x => x > 1 && A.gcd(x, n) === 1)), v = A.ringElement(a, n).inv;
@@ -86,19 +86,19 @@ const Vaje = (() => {
   ];
 
   const dokazi = [
-    { name: 'Vsi kvadrati so enota', claim: 'Če za vsak <i>g</i> ∈ <i>G</i> velja <i>g</i>² = <i>e</i>, je grupa <i>G</i> Abelova.', steps: [
+    { name: 'Vsi kvadrati so e', claim: 'Če za vsak <i>g</i> ∈ <i>G</i> velja <i>g</i>² = <i>e</i>, je grupa <i>G</i> komutativna.', steps: [
       'Vzemimo poljubna a, b ∈ G.',
       'Tudi ab je element grupe G, zato je (ab)² = e, torej abab = e.',
       'To enakost z leve pomnožimo z a. Ker je a² = e, dobimo bab = a.',
       'Dobljeno enakost z leve pomnožimo še z b. Ker je b² = e, dobimo ab = ba.',
-      'Elementa a in b sta bila poljubna, zato je G Abelova.'] },
+      'Elementa a in b sta bila poljubna, zato je G komutativna.'] },
     { name: 'Jedro je edinka', claim: 'Jedro homomorfizma <i>f</i>: <i>G</i> → <i>H</i> je edinka v <i>G</i>. (Da je podgrupa, že vemo.)', steps: [
       'Naj bosta k ∈ ker f in g ∈ G poljubna. Oglejmo si element gkg⁻¹.',
       'Ker je f homomorfizem, je f(gkg⁻¹) = f(g) f(k) f(g⁻¹).',
       'Iz k ∈ ker f sledi f(k) = e, zato se ta produkt skrajša v f(g) f(g⁻¹).',
       'Ta izraz je enak f(gg⁻¹) = f(e) = e.',
       'Torej je gkg⁻¹ ∈ ker f, zato je jedro edinka.'] },
-    { name: 'Lagrangeev izrek', claim: 'Red podgrupe <i>H</i> končne grupe <i>G</i> deli red grupe <i>G</i>.', steps: [
+    { name: 'Lagrangev izrek', claim: 'Red podgrupe <i>H</i> končne grupe <i>G</i> deli red grupe <i>G</i>.', steps: [
       'Relacija a ~ b ⇔ a⁻¹b ∈ H je ekvivalenčna, njeni razredi pa so levi odseki aH.',
       'Ekvivalenčni razredi razdelijo G na paroma disjunktne odseke. Naj jih bo m.',
       'Za vsakega od teh odsekov je h ↦ ah bijekcija H → aH, saj lahko a krajšamo. Vsak ima zato |H| elementov.',
